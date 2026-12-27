@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!--
+  GUÍA RÁPIDA DE ESTE ARCHIVO
+  - <html lang="es">: idioma de la página (lo usan los lectores de pantalla).
+  - <meta viewport>: hace que la página se adapte al ancho del celular (diseño responsivo).
+  - <link rel="stylesheet">: carga los estilos (CSS), siempre desde ../css/. Los <script> del final cargan la lógica (JS) desde ../js/.
+  - Todo el sitio usa HTML semántico: header, nav, main, section, article, aside, footer.
+-->
+<html lang="es">
+
+<!-- Cabecera: datos que no se ven en la página (idioma ya declarado en <html lang='es'>, título, estilos, -->
+<!-- íconos). -->
+
+<head>
+  <!-- Codificación UTF-8: permite tildes y ñ. -->
+  <meta charset="utf-8">
+  <!-- Hace que la página se ajuste al ancho del dispositivo (diseño responsivo). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título de la pestaña y de los resultados de búsqueda; también lo leen los lectores de pantalla -->
+  <!-- primero. -->
+  <title>Ingresar o crear cuenta · Aura Natural</title>
+  <!-- Resumen que muestran los buscadores (SEO). -->
+  <meta name="description"
+    content="Inicia sesión o crea tu cuenta en Aura Natural para comprar productos Omnilife y Ganoderma.">
+  <!-- Color de la barra del navegador en el celular. El JS lo actualiza según el tema (claro/oscuro). -->
+  <meta name="theme-color" content="#101713">
+  <!-- Ícono de la pestaña. -->
+  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <!-- Script mínimo en el <head>: aplica el tema guardado ANTES de pintar para evitar un parpadeo. -->
+  <!-- try/catch evita errores si el navegador bloquea el almacenamiento. -->
+  <script>try { var t = localStorage.getItem('aura_tema'); if (t) document.documentElement.dataset.tema = t } catch (e) { }</script>
+  <!-- Estilos: primero los comunes (base.css) y luego los propios de esta página. -->
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/acceso.css">
+</head>
+
+<!-- Contenido visible de la página. -->
+
+<body>
+  <!-- Enlace 'Saltar al contenido': aparece solo con el teclado y evita tabular por todo el menú -->
+  <!-- (accesibilidad). -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- Fondo decorativo con esferas de color. aria-hidden='true' lo oculta de los lectores de pantalla. -->
+  <div class="fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span
+      class="orbe o3"></span></div>
+
+  <!-- Contenido principal: lado de presentación y tarjeta giratoria. -->
+  <main class="acceso" id="contenido">
+    <!-- Lado izquierdo: marca y espacio para imagen -->
+    <!-- Presentación (oculta en celulares angostos por CSS). -->
+    <section class="presenta" aria-label="Presentación">
+      <div class="logo"><img src="../img/logo.svg" width="44" height="44" alt=""><span>Aura <em>Natural</em></span>
+      </div>
+      <div class="presenta-cuerpo">
+        <h1>Tu bienestar, <span class="titulo-degradado">en un solo lugar</span></h1>
+        <p class="texto-suave">Compra productos Omnilife y Ganoderma, sigue tus pedidos y recibe atención por WhatsApp.
+        </p>
+        <!-- ESPACIO PARA TU IMAGEN: cambia img/hero.svg por tu foto -->
+        <img class="presenta-img" src="../img/Emblema.jpg" width="1200" height="900"
+          alt="Imagen de ejemplo, reemplazable por tu propia foto">
+      </div>
+      <div class="fila"><a class="boton boton-vidrio boton-chico" href="../index.html">← Volver al inicio</a>
+        <button class="boton boton-vidrio boton-chico" type="button" data-tema-btn><svg class="ico" aria-hidden="true">
+            <use href="#i-sol"></use>
+          </svg><span class="txt-tema">Modo claro</span></button>
+      </div>
+    </section>
+
+    <!-- Lado derecho: tarjeta que GIRA entre iniciar sesión y registrarse -->
+    <!-- La tarjeta tiene 2 caras (login/registro). CSS la gira con rotateY; JS pone "inert" a la cara oculta
+        para que no se pueda tabular ni leer. aria-live en el nivel de clave avisa los cambios al lector de pantalla. -->
+    <div class="escena">
+      <div class="giro" id="giro">
+
+        <!-- CARA FRONTAL: iniciar sesión -->
+        <section class="cara tarjeta" id="caraLogin" aria-labelledby="tLogin">
+          <h2 id="tLogin">Iniciar sesión</h2>
+          <p class="texto-suave">Bienvenido de nuevo. Entra a tu panel de cliente o de administración.</p>
+          <!-- novalidate: se desactivan los globos del navegador para mostrar mensajes propios desde -->
+          <!-- acceso.js (que también usa checkValidity). -->
+          <form class="formulario" id="formLogin" novalidate>
+            <!-- Campo con etiqueta flotante: el placeholder=' ' (un espacio) permite que el CSS detecte si -->
+            <!-- hay texto (:placeholder-shown). autocomplete ayuda a los gestores de contraseñas. -->
+            <div class="campo"><input id="lCorreo" name="correo" type="email" required autocomplete="email"
+                placeholder=" "><label for="lCorreo">Correo electrónico</label></div>
+            <div class="campo campo-con-ojo"><input id="lClave" name="clave" type="password" required
+                autocomplete="current-password" placeholder=" "><label for="lClave">Contraseña</label>
+              <!-- Botón del ojo: data-ojo indica a qué campo afecta; aria-pressed e aria-label los -->
+              <!-- actualiza JS. -->
+              <button class="ojo" type="button" data-ojo="lClave" aria-pressed="false"
+                aria-label="Mostrar contraseña"><svg class="ico" aria-hidden="true">
+                  <use href="#i-ojo"></use>
+                </svg></button>
+            </div>
+            <!-- role='alert' hace que el lector lea el error apenas aparece; hidden lo oculta hasta que -->
+            <!-- haga falta. -->
+            <p class="error-form" id="errLogin" role="alert" hidden></p>
+            <button class="boton boton-primario boton-bloque" type="submit">Entrar</button>
+          </form>
+          <!-- Desplegable nativo con las cuentas de prueba (no necesita JS). -->
+          <details class="demo" id="demo">
+            <summary>Cuentas de prueba</summary>
+            <p class="ayuda">Para revisar el proyecto sin registrarte:</p>
+            <div class="fila">
+              <!-- data-demo: acceso.js rellena el formulario con esa cuenta. -->
+              <button class="boton boton-vidrio boton-chico" type="button" data-demo="admin">Usar cuenta de
+                administrador</button>
+              <button class="boton boton-vidrio boton-chico" type="button" data-demo="cliente">Usar cuenta de
+                cliente</button>
+            </div>
+          </details>
+          <!-- Gira la tarjeta hacia el registro (acceso.js). -->
+          <p class="cambio">¿Aún no tienes cuenta? <button class="enlace" type="button" data-voltear="registro">Crear
+              cuenta</button></p>
+        </section>
+
+        <!-- CARA TRASERA: crear cuenta -->
+        <!-- Cara trasera de la tarjeta: crear cuenta. -->
+        <section class="cara tarjeta dorso" id="caraRegistro" aria-labelledby="tReg">
+          <h2 id="tReg">Crear cuenta</h2>
+          <p class="texto-suave">Solo necesitamos unos datos básicos. Los campos con * son obligatorios.</p>
+          <form class="formulario" id="formRegistro" novalidate>
+            <div class="rejilla-2">
+              <div class="campo"><input id="rNombre" name="nombre" type="text" required minlength="3" maxlength="60"
+                  autocomplete="name" placeholder=" "><label for="rNombre">Nombre completo *</label></div>
+              <div class="campo"><input id="rCorreo" name="correo" type="email" required autocomplete="email"
+                  placeholder=" "><label for="rCorreo">Correo electrónico *</label></div>
+              <!-- pattern limita el teléfono a números, '+' y espacios (7–15); title explica el formato en -->
+              <!-- el mensaje. -->
+              <div class="campo"><input id="rTel" name="telefono" type="tel" inputmode="tel" required
+                  pattern="[0-9+ ]{7,15}" title="Solo números, de 7 a 15 dígitos" autocomplete="tel"
+                  placeholder=" "><label for="rTel">Teléfono *</label></div>
+              <div class="campo"><input id="rCiudad" name="ciudad" type="text" required minlength="2" maxlength="40"
+                  autocomplete="address-level2" placeholder=" "><label for="rCiudad">Ciudad *</label></div>
+            </div>
+            <!-- aria-describedby conecta el campo con el nivel y las reglas para que el lector las lea. -->
+            <div class="campo campo-con-ojo"><input id="rClave" name="clave" type="password" required minlength="8"
+                autocomplete="new-password" placeholder=" " aria-describedby="nivelClave reglasClave"><label
+                for="rClave">Contraseña *</label>
+              <button class="ojo" type="button" data-ojo="rClave" aria-pressed="false"
+                aria-label="Mostrar contraseña"><svg class="ico" aria-hidden="true">
+                  <use href="#i-ojo"></use>
+                </svg></button>
+            </div>
+            <!-- Medidor visual de seguridad (4 barras). aria-hidden: el nivel real se anuncia en el texto -->
+            <!-- de abajo. -->
+            <div class="medidor" id="medidor" data-n="0" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <!-- aria-live='polite': anuncia el nivel de seguridad sin interrumpir. -->
+            <p class="ayuda" id="nivelClave" aria-live="polite">Nivel de seguridad: —</p>
+            <!-- Reglas de la contraseña: JS marca cada una como cumplida (data-estado) y escribe el texto -->
+            <!-- oculto de .sr. -->
+            <ul class="reglas" id="reglasClave">
+              <li data-regla="largo">8 o más caracteres<span class="sr"></span></li>
+              <li data-regla="mayus">Una mayúscula<span class="sr"></span></li>
+              <li data-regla="minus">Una minúscula<span class="sr"></span></li>
+              <li data-regla="numero">Un número<span class="sr"></span></li>
+              <li data-regla="simbolo">Un símbolo (extra)<span class="sr"></span></li>
+            </ul>
+            <div class="campo campo-con-ojo"><input id="rClave2" name="clave2" type="password" required
+                autocomplete="new-password" placeholder=" "><label for="rClave2">Repite la contraseña *</label>
+              <button class="ojo" type="button" data-ojo="rClave2" aria-pressed="false"
+                aria-label="Mostrar contraseña"><svg class="ico" aria-hidden="true">
+                  <use href="#i-ojo"></use>
+                </svg></button>
+            </div>
+            <!-- Casilla obligatoria dentro de su etiqueta (se puede pulsar el texto). -->
+            <label class="opcion"><input type="checkbox" name="acepto" required> Acepto los términos y el uso de mis
+              datos para gestionar mis pedidos *</label>
+            <p class="error-form" id="errRegistro" role="alert" hidden></p>
+            <button class="boton boton-primario boton-bloque" type="submit">Crear mi cuenta</button>
+          </form>
+          <p class="cambio">¿Ya tienes cuenta? <button class="enlace" type="button" data-voltear="login">Iniciar
+              sesión</button></p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts al final para no bloquear la carga. El orden importa: iconos → config → utiles → almacen → -->
+  <!-- (api) → script de esta página. -->
+  <script src="../js/iconos.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/utiles.js"></script>
+  <script src="../js/almacen.js"></script>
+  <script src="../js/acceso.js"></script>
+</body>
+
+</html>

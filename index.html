@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<!--
+  GUÍA RÁPIDA DE ESTE ARCHIVO
+  - <html lang="es">: idioma de la página (lo usan los lectores de pantalla).
+  - <meta viewport>: hace que la página se adapte al ancho del celular (diseño responsivo).
+  - <link rel="stylesheet">: carga los estilos (CSS). Los <script> del final cargan la lógica (JS).
+  - Todo el sitio usa HTML semántico: header, nav, main, section, article, aside, footer.
+-->
+<html lang="es">
+
+<!-- Cabecera: datos que no se ven en la página (idioma ya declarado en <html lang='es'>, título, estilos, -->
+<!-- íconos). -->
+<head>
+  <!-- Codificación UTF-8: permite tildes y ñ. -->
+  <meta charset="utf-8">
+  <!-- Hace que la página se ajuste al ancho del dispositivo (diseño responsivo). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título de la pestaña y de los resultados de búsqueda; también lo leen los lectores de pantalla -->
+  <!-- primero. -->
+  <title>Aura Natural · Productos Omnilife y Ganoderma</title>
+  <!-- Resumen que muestran los buscadores (SEO). -->
+  <meta name="description"
+    content="Tienda en línea de productos naturales Omnilife y Ganoderma: catálogo por categoría, solicitud de compra y atención por WhatsApp.">
+  <!-- Color de la barra del navegador en el celular. El JS lo actualiza según el tema (claro/oscuro). -->
+  <meta name="theme-color" content="#101713">
+  <!-- Ícono de la pestaña. -->
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <!-- Script mínimo en el <head>: aplica el tema guardado ANTES de pintar para evitar un parpadeo. -->
+  <!-- try/catch evita errores si el navegador bloquea el almacenamiento. -->
+  <script>try { var t = localStorage.getItem('aura_tema'); if (t) document.documentElement.dataset.tema = t } catch (e) { }</script>
+  <!-- Estilos: primero los comunes (base.css) y luego los propios de esta página. -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<!-- Contenido visible de la página. -->
+<body>
+  <!-- Enlace "saltar al contenido": ayuda a quien navega solo con teclado (WCAG 2.4.1) -->
+  <!-- Enlace 'Saltar al contenido': aparece solo con el teclado y evita tabular por todo el menú -->
+  <!-- (accesibilidad). -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- Fondo decorativo con esferas de color. aria-hidden='true' lo oculta de los lectores de pantalla. -->
+  <div class="fondo" aria-hidden="true">
+    <span class="orbe o1"></span>
+    <span class="orbe o2"></span>
+    <span class="orbe o3"></span>
+  </div>
+
+  <!-- ===== Encabezado fijo ===== -->
+  <!-- Encabezado fijo con logo, menú y botones de tema e ingreso. -->
+  <header class="cab">
+    <div class="contenedor cab-fila">
+      <!-- Logo con enlace al inicio. aria-label da el nombre completo al lector; la imagen tiene alt='' -->
+      <!-- porque es decorativa. -->
+      <a class="logo" href="#inicio" aria-label="Aura Natural, ir al inicio"><img src="img/logo.svg" width="40"
+          height="40" alt=""><span>Aura <em>Natural</em></span></a>
+      <!-- aria-expanded / aria-controls: ARIA necesario porque un <button> no avisa por sí solo que abre un menú -->
+      <!-- Botón hamburguesa (solo en celular). aria-expanded lo actualiza landing.js al abrir o cerrar. -->
+      <button class="boton boton-vidrio boton-icono nav-btn" id="btnNav" type="button" aria-expanded="false"
+        aria-controls="navPrincipal" aria-label="Abrir menú"><svg class="ico" aria-hidden="true">
+          <use href="#i-menu"></use>
+        </svg></button>
+      <!-- Menú principal: los enlaces # llevan a cada sección de esta misma página. -->
+      <nav class="nav-landing" id="navPrincipal" aria-label="Principal">
+        <a href="#inicio">Inicio</a><a href="#marcas">Marcas</a><a href="#productos">Productos</a><a href="#como">Cómo
+          comprar</a><a href="#comunidad">Comunidad</a><a href="#contacto">Contacto</a>
+        <!-- Botón de tema: utiles.js lo detecta por el atributo data-tema-btn y cambia claro/oscuro. -->
+        <button class="boton boton-vidrio boton-chico" type="button" data-tema-btn><svg class="ico" aria-hidden="true">
+            <use href="#i-sol"></use>
+          </svg><span class="txt-tema">Modo claro</span></button>
+        <!-- Lleva a la pantalla de ingreso. -->
+        <a class="boton boton-primario boton-chico" href="html/acceso.html">Ingresar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal. Su id es el destino del enlace 'Saltar al contenido'. -->
+  <main id="contenido">
+    <!-- ===== Portada ===== -->
+    <!-- Portada. aria-labelledby enlaza la sección con su título para dar nombre a la región. -->
+    <section class="hero contenedor" id="inicio" aria-labelledby="tituloHero">
+      <div class="hero-texto">
+        <p class="etiqueta"><svg class="ico" aria-hidden="true">
+            <use href="#i-hoja"></use>
+          </svg> Omnilife · Ganoderma</p>
+        <!-- Único <h1> de la página. -->
+        <h1 id="tituloHero">Bienestar natural, <span class="titulo-degradado">a un clic de tu casa</span></h1>
+        <p class="lead">Elige tus productos por categoría, marca o uso, envía tu solicitud de compra y coordinamos la
+          entrega contigo por WhatsApp.</p>
+        <div class="fila">
+          <!-- El parámetro ?registro hace que acceso.js abra directamente la cara de crear cuenta. -->
+          <a class="boton boton-primario" href="html/acceso.html?registro">Crear mi cuenta <svg class="ico"
+              aria-hidden="true">
+              <use href="#i-flecha"></use>
+            </svg></a>
+          <a class="boton boton-vidrio" href="#productos">Ver productos</a>
+        </div>
+      </div>
+      <!-- Imagen principal con tres burbujas decorativas encima. -->
+      <figure class="hero-imagen">
+        <!-- ESPACIO PARA TU IMAGEN: reemplaza img/hero.svg por tu foto (ej. img/hero.jpg) y cambia el src -->
+        <!-- width y height reservan el espacio antes de cargar (evita saltos de diseño). -->
+        <img src="img/Emblema.jpg" width="1200" height="900"
+          alt="Imagen de ejemplo del catálogo, reemplazable por tu propia foto">
+        <span class="flota f1"><svg class="ico" aria-hidden="true">
+            <use href="#i-escudo"></use>
+          </svg> Compra segura</span>
+        <span class="flota f2"><svg class="ico" aria-hidden="true">
+            <use href="#i-whatsapp"></use>
+          </svg> Atención por WhatsApp</span>
+        <span class="flota f3"><svg class="ico" aria-hidden="true">
+            <use href="#i-caja"></use>
+          </svg> Entrega coordinada</span>
+      </figure>
+    </section>
+
+    <!-- ===== Cifras ===== -->
+    <!-- Cifras: data-valor es el número al que anima landing.js; las de id se llenan con datos reales del -->
+    <!-- inventario. -->
+    <section class="contenedor cifras" aria-label="Cifras de la tienda">
+      <div class="tarjeta revelar">
+        <div class="cifra" data-valor="0" id="cifProductos">0</div>
+        <p>Productos disponibles</p>
+      </div>
+      <div class="tarjeta revelar" style="--i:1">
+        <div class="cifra" data-valor="2">0</div>
+        <p>Marcas aliadas</p>
+      </div>
+      <div class="tarjeta revelar" style="--i:2">
+        <div class="cifra" data-valor="0" id="cifCategorias">0</div>
+        <p>Categorías</p>
+      </div>
+      <div class="tarjeta revelar" style="--i:3">
+        <div class="cifra">24/7</div>
+        <p>Solicitudes en línea</p>
+      </div>
+    </section>
+
+    <!-- ===== Marcas ===== -->
+    <!-- Sección de marcas. -->
+    <section class="contenedor seccion" id="marcas" aria-labelledby="tMarcas">
+      <h2 id="tMarcas">Dos marcas, un solo lugar</h2>
+      <p class="texto-suave sub">Encuentra nutrición, bebidas, cuidado personal y bienestar de las líneas que ya
+        conoces.</p>
+      <div class="marcas">
+        <article class="tarjeta elevable revelar">
+          <!-- loading='lazy': la imagen se descarga solo al acercarse (más rápido). -->
+          <img src="img/productos/omnilife/OMNILIFE.jpg" width="800" height="500" loading="lazy"
+            alt="Imagen de ejemplo de la línea Omnilife, reemplazable">
+          <h3><span class="punto m-celeste"></span> Omnilife</h3>
+          <p>Nutrición diaria, bebidas y cuidado personal para acompañar tu rutina.</p>
+        </article>
+        <article class="tarjeta elevable revelar" style="--i:1">
+          <img src="img/productos/ganoderma/GANODERMA.jpg" width="800" height="500" loading="lazy"
+            alt="Imagen de ejemplo de la línea Ganoderma, reemplazable">
+          <h3><span class="punto m-verde"></span> Ganoderma</h3>
+          <p>Café, chocolate, té y cuidado personal elaborados con Ganoderma.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Productos destacados (se llenan desde el inventario) ===== -->
+    <section class="contenedor seccion" id="productos" aria-labelledby="tProd">
+      <div class="fila fila-entre">
+        <div>
+          <h2 id="tProd">Productos destacados</h2>
+          <p class="texto-suave sub">Una muestra de nuestro catálogo. Inicia sesión para ver todo y comprar.</p>
+        </div>
+        <a class="boton boton-vidrio" href="html/acceso.html">Ver catálogo completo</a>
+      </div>
+      <!-- Contenedor vacío: landing.js dibuja aquí los productos. aria-live='polite' anuncia los cambios. -->
+      <div class="destacados" id="destacados" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== Cómo comprar ===== -->
+    <section class="contenedor seccion" id="como" aria-labelledby="tComo">
+      <h2 id="tComo">Comprar es muy simple</h2>
+      <!-- Lista ordenada de los pasos (el orden importa, por eso <ol>). -->
+      <ol class="pasos">
+        <li class="tarjeta revelar"><span class="paso-n">1</span>
+          <h3>Crea tu cuenta</h3>
+          <p>Con tus datos básicos: nombre, correo, teléfono y ciudad.</p>
+        </li>
+        <li class="tarjeta revelar" style="--i:1"><span class="paso-n">2</span>
+          <h3>Elige tus productos</h3>
+          <p>Filtra por categoría, nombre, marca o uso y agrega al carrito.</p>
+        </li>
+        <li class="tarjeta revelar" style="--i:2"><span class="paso-n">3</span>
+          <h3>Envía tu solicitud</h3>
+          <p>Nosotros la confirmamos y coordinamos la entrega contigo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== FASE 3 (JavaScript): consumo de API pública =====
+        Al pulsar el botón #btnApi, js/api.js pide datos a JSONPlaceholder con fetch + async/await
+        y dibuja 6 tarjetas dentro de #listaApi. El texto de #estadoApi (role="status") avisa
+        el resultado a lectores de pantalla sin mover el foco. -->
+    <!-- Opiniones: el botón #btnApi lanza api.js (fetch a JSONPlaceholder). #estadoApi tiene role='status' -->
+    <!-- para avisar el resultado. -->
+    <section class="contenedor seccion" id="comunidad" aria-labelledby="tCom">
+      <h2 id="tCom">Opiniones de la comunidad</h2>
+      <p class="texto-suave sub">Demostración de consumo de una API pública (JSONPlaceholder) con <code>fetch</code> y
+        <code>async/await</code>. El contenido es de ejemplo.</p>
+      <button class="boton boton-primario" type="button" id="btnApi">Cargar opiniones</button>
+      <p class="ayuda" id="estadoApi" role="status"></p>
+      <div class="opiniones" id="listaApi"></div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <!-- Contacto. Los datos (ciudad, horario, WhatsApp) los escribe landing.js desde config.js. -->
+    <section class="contenedor seccion" id="contacto" aria-labelledby="tCont">
+      <div class="contacto">
+        <div>
+          <h2 id="tCont">¿Quieres más información?</h2>
+          <p class="texto-suave">Escríbenos y te respondemos por WhatsApp. Atendemos compras personales y pedidos por
+            mayor.</p>
+          <ul class="datos">
+            <li><svg class="ico" aria-hidden="true">
+                <use href="#i-pin"></use>
+              </svg> <span id="datCiudad"></span></li>
+            <li><svg class="ico" aria-hidden="true">
+                <use href="#i-reloj"></use>
+              </svg> <span id="datHorario"></span></li>
+            <li><svg class="ico" aria-hidden="true">
+                <use href="#i-whatsapp"></use>
+              </svg> <a id="datWA" href="#contacto" rel="noopener" target="_blank">Escribir por WhatsApp</a></li>
+          </ul>
+        </div>
+        <!-- ===== FASE 1 (HTML5): formulario con 9 tipos de campo y validación nativa =====
+            text, email, tel, select, number, date, radio, textarea y checkbox.
+            La validación la hace el navegador con required, minlength, maxlength, pattern, min y max. -->
+        <!-- Sin 'novalidate': el navegador valida con required, minlength, pattern, min y max antes de que -->
+        <!-- corra el JS. -->
+        <form class="tarjeta formulario" id="formContacto">
+          <h3>Contáctanos</h3>
+          <div class="rejilla-2">
+            <div class="campo"><input id="cNombre" name="nombre" type="text" required minlength="3" maxlength="60"
+                autocomplete="name" placeholder=" "><label for="cNombre">Nombre completo *</label></div>
+            <div class="campo"><input id="cCorreo" name="correo" type="email" required autocomplete="email"
+                placeholder=" "><label for="cCorreo">Correo electrónico *</label></div>
+            <div class="campo"><input id="cTel" name="telefono" type="tel" inputmode="tel" pattern="[0-9+ ]{7,15}"
+                title="Solo números, de 7 a 15 dígitos" autocomplete="tel" placeholder=" "><label
+                for="cTel">Teléfono</label></div>
+            <div class="campo"><select id="cInteres" name="interes" required>
+                <option value="">Selecciona…</option>
+                <option>Omnilife</option>
+                <option>Ganoderma</option>
+                <option>Ambas marcas</option>
+              </select><label for="cInteres">Marca de interés *</label></div>
+            <div class="campo"><input id="cCantidad" name="cantidad" type="number" min="1" max="500" step="1"
+                placeholder=" "><label for="cCantidad">Cantidad aproximada</label></div>
+            <div class="campo"><input id="cFecha" name="fecha" type="date"><label for="cFecha">Fecha deseada de
+                entrega</label></div>
+          </div>
+          <fieldset class="opciones">
+            <legend>Tipo de compra</legend>
+            <label class="opcion"><input type="radio" name="tipo" value="Personal" checked> Personal</label>
+            <label class="opcion"><input type="radio" name="tipo" value="Por mayor"> Por mayor</label>
+          </fieldset>
+          <div class="campo"><textarea id="cMensaje" name="mensaje" required minlength="10" maxlength="400"
+              placeholder=" "></textarea><label for="cMensaje">Cuéntanos qué necesitas *</label></div>
+          <label class="opcion"><input type="checkbox" name="acepto" required> Acepto que me contacten por WhatsApp
+            *</label>
+          <button class="boton boton-wa" type="submit"><svg class="ico" aria-hidden="true">
+              <use href="#i-whatsapp"></use>
+            </svg> Enviar por WhatsApp</button>
+          <p class="ayuda">Los campos con * son obligatorios.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página. -->
+  <footer class="pie">
+    <div class="contenedor fila fila-entre">
+      <p>© 2026 Aura Natural · Proyecto académico. Las marcas pertenecen a sus propietarios.</p>
+      <p class="texto-suave">Los productos de bienestar no son medicamentos ni sustituyen una dieta equilibrada.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts al final para no bloquear la carga. El orden importa: iconos → config → utiles → almacen → -->
+  <!-- (api) → script de esta página. -->
+  <script src="js/iconos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utiles.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+
+</html>

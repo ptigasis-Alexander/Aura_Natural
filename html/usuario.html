@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+  GUÍA RÁPIDA DE ESTE ARCHIVO
+  - <html lang="es">: idioma de la página (lo usan los lectores de pantalla).
+  - <meta viewport>: hace que la página se adapte al ancho del celular (diseño responsivo).
+  - <link rel="stylesheet">: carga los estilos (CSS), siempre desde ../css/. Los <script> del final cargan la lógica (JS) desde ../js/.
+  - Todo el sitio usa HTML semántico: header, nav, main, section, article, aside, footer.
+-->
+<html lang="es">
+<!-- Cabecera: datos que no se ven en la página (idioma ya declarado en <html lang='es'>, título, estilos, -->
+<!-- íconos). -->
+<head>
+  <!-- Codificación UTF-8: permite tildes y ñ. -->
+  <meta charset="utf-8">
+  <!-- Hace que la página se ajuste al ancho del dispositivo (diseño responsivo). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título de la pestaña y de los resultados de búsqueda; también lo leen los lectores de pantalla -->
+  <!-- primero. -->
+  <title>Mi panel · Aura Natural</title>
+  <!-- Resumen que muestran los buscadores (SEO). -->
+  <meta name="description" content="Panel del cliente de Aura Natural: catálogo, carrito, pedidos y contacto.">
+  <!-- Color de la barra del navegador en el celular. El JS lo actualiza según el tema (claro/oscuro). -->
+  <meta name="theme-color" content="#101713">
+  <!-- Ícono de la pestaña. -->
+  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <!-- Script mínimo en el <head>: aplica el tema guardado ANTES de pintar para evitar un parpadeo. -->
+  <!-- try/catch evita errores si el navegador bloquea el almacenamiento. -->
+  <script>try{var t=localStorage.getItem('aura_tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+  <!-- Estilos: primero los comunes (base.css) y luego los propios de esta página. -->
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/panel.css">
+</head>
+<!-- Contenido visible de la página. -->
+<body>
+  <!-- Enlace 'Saltar al contenido': aparece solo con el teclado y evita tabular por todo el menú -->
+  <!-- (accesibilidad). -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <!-- Fondo decorativo con esferas de color. aria-hidden='true' lo oculta de los lectores de pantalla. -->
+  <div class="fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span></div>
+  <!-- Capa oscura detrás del menú en celular (clic fuera = cerrar). -->
+  <div class="velo-menu" aria-hidden="true"></div>
+
+  <!-- Contenedor del panel: menú lateral + contenido. -->
+  <div class="app">
+    <!-- ===== Menú del CLIENTE ===== -->
+    <!-- Menú lateral del cliente. aria-label lo distingue de otras regiones. -->
+    <aside class="lateral" id="menuLateral" aria-label="Menú del cliente">
+      <a class="logo" href="#inicio"><img src="../img/logo.svg" width="36" height="36" alt=""><span>Aura <em>Natural</em></span></a>
+      <!-- Cada enlace # abre una vista; data-ir lo usa utiles.js para marcar la vista activa con aria- -->
+      <!-- current. -->
+      <nav class="nav" aria-label="Secciones del cliente">
+        <a href="#inicio" data-ir="inicio"><svg class="ico" aria-hidden="true"><use href="#i-casa"></use></svg> Inicio</a>
+        <a href="#productos" data-ir="productos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"></use></svg> Productos</a>
+        <!-- Insignia con la cantidad del carrito; hidden hasta que haya productos. -->
+        <a href="#carrito" data-ir="carrito"><svg class="ico" aria-hidden="true"><use href="#i-carrito"></use></svg> Mi carrito <span class="cuenta" id="cuentaCarrito" hidden>0</span></a>
+        <a href="#pedidos" data-ir="pedidos"><svg class="ico" aria-hidden="true"><use href="#i-caja"></use></svg> Mis pedidos</a>
+        <a href="#contacto" data-ir="contacto"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg> Contáctanos</a>
+        <a href="#perfil" data-ir="perfil"><svg class="ico" aria-hidden="true"><use href="#i-usuario"></use></svg> Mi perfil</a>
+      </nav>
+      <div class="lateral-pie">
+        <!-- Inicial del nombre (la rellena JS). -->
+        <div class="perfil-mini"><span class="avatar" data-inicial aria-hidden="true">A</span><p><strong data-nombre-usuario>Cliente</strong><br><small class="texto-suave">Cuenta de cliente</small></p></div>
+        <button class="boton boton-vidrio boton-chico" type="button" data-tema-btn><svg class="ico" aria-hidden="true"><use href="#i-sol"></use></svg><span class="txt-tema">Modo claro</span></button>
+        <!-- Cierra la sesión (utiles.js). -->
+        <button class="boton boton-vidrio boton-chico" type="button" data-salir><svg class="ico" aria-hidden="true"><use href="#i-salir"></use></svg> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <div class="barra no-imprimir">
+        <!-- Abre el menú en celular; aria-expanded y aria-controls indican a qué elemento controla. -->
+        <button class="boton boton-vidrio boton-icono" id="btnMenu" type="button" aria-expanded="false" aria-controls="menuLateral" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+        <span class="espacio"></span>
+        <a class="boton boton-vidrio boton-chico" href="#carrito"><svg class="ico" aria-hidden="true"><use href="#i-carrito"></use></svg> Carrito <span class="insignia" id="resumenCarrito">$0.00</span></a>
+      </div>
+
+      <!-- Contenido: cada <section data-vista> es una pantalla; solo una se ve a la vez (las demás tienen -->
+      <!-- hidden). -->
+      <main id="contenido">
+
+        <!-- ===== INICIO: dashboard del cliente ===== -->
+        <!-- Vista Inicio (dashboard). -->
+        <section id="inicio" data-vista="inicio" aria-labelledby="hInicio" class="contenido-vista">
+          <div class="tarjeta bienvenida revelar">
+            <span class="adorno" aria-hidden="true"></span>
+            <h1 id="hInicio">Hola, <span data-nombre-usuario class="titulo-degradado">cliente</span></h1>
+            <p>Este es tu resumen. Explora el catálogo, revisa tus pedidos o escríbenos por WhatsApp.</p>
+            <div class="fila"><a class="boton boton-primario" href="#productos">Ir a comprar <svg class="ico" aria-hidden="true"><use href="#i-flecha"></use></svg></a><a class="boton boton-vidrio" href="#pedidos">Ver mis pedidos</a></div>
+          </div>
+
+          <!-- Contenedor vacío: usuario.js dibuja aquí los indicadores. -->
+          <div class="kpis" id="kpisUsuario"></div>
+
+          <div class="dos-col">
+            <section class="tarjeta revelar" aria-labelledby="hSeg"><h2 id="hSeg">Seguimiento de tu último pedido</h2><div id="seguimiento"></div></section>
+            <section class="tarjeta revelar" aria-labelledby="hCat"><h2 id="hCat">Compra por categoría</h2><div class="cats" id="cats"></div></section>
+          </div>
+
+          <section aria-labelledby="hRec"><h2 id="hRec">Recomendados para ti</h2><div class="grid-productos" id="recomendados"></div></section>
+
+          <section class="tarjeta revelar" aria-labelledby="hCom">
+            <h2 id="hCom">Opiniones de la comunidad</h2>
+            <p class="texto-suave">Datos de ejemplo traídos de una API pública (JSONPlaceholder).</p>
+            <button class="boton boton-vidrio" type="button" id="btnApi">Cargar opiniones</button>
+            <p class="ayuda" id="estadoApi" role="status"></p>
+            <div class="opiniones" id="listaApi"></div>
+          </section>
+        </section>
+
+        <!-- ===== PRODUCTOS: filtros por categoría, nombre, marca y uso ===== -->
+        <section id="productos" data-vista="productos" aria-labelledby="hProd" class="contenido-vista" hidden>
+          <div class="encabezado"><h1 id="hProd">Productos</h1><p>Filtra por nombre, categoría, marca o uso.</p></div>
+          <!-- role='search' marca el formulario como buscador para lectores de pantalla. -->
+          <form class="tarjeta filtros" id="filtros" role="search" aria-label="Filtros de productos">
+            <div class="campo"><input id="fNombre" type="search" placeholder=" " autocomplete="off"><label for="fNombre">Buscar por nombre</label></div>
+            <div class="campo"><select id="fCategoria"><option value="">Todas</option></select><label for="fCategoria">Categoría</label></div>
+            <div class="campo"><select id="fMarca"><option value="">Todas</option></select><label for="fMarca">Marca</label></div>
+            <div class="campo"><select id="fUso"><option value="">Todos</option></select><label for="fUso">Uso</label></div>
+            <div class="campo"><select id="fOrden"><option value="nombre">Nombre (A–Z)</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select><label for="fOrden">Ordenar por</label></div>
+          </form>
+          <!-- Cantidad de resultados; se anuncia a los lectores (role='status'). -->
+          <p class="resultado" id="resultado" role="status" aria-live="polite"></p>
+          <!-- Título oculto visualmente: mantiene la jerarquía de títulos para lectores de pantalla. -->
+          <h2 class="sr">Listado de productos</h2>
+          <div class="grid-productos" id="catalogo"></div>
+        </section>
+
+        <!-- ===== CARRITO y solicitud de compra ===== -->
+        <!-- Vista Carrito + datos de entrega. -->
+        <section id="carrito" data-vista="carrito" aria-labelledby="hCar" class="contenido-vista" hidden>
+          <div class="encabezado"><h1 id="hCar">Mi carrito</h1><p>Revisa tus productos y envía tu solicitud de compra.</p></div>
+          <div class="carrito">
+            <div class="tarjeta"><h2>Productos</h2><div id="lineasCarrito"></div><div class="total-linea" id="totalCarrito"></div></div>
+            <!-- Formulario de solicitud de compra, validado por usuario.js. -->
+            <form class="tarjeta formulario" id="formPedido" novalidate>
+              <h2>Datos de entrega</h2>
+              <div class="campo"><input id="pNombre" name="nombre" type="text" required minlength="3" maxlength="60" autocomplete="name" placeholder=" "><label for="pNombre">Nombre de quien recibe *</label></div>
+              <div class="rejilla-2">
+                <div class="campo"><input id="pTel" name="telefono" type="tel" inputmode="tel" required pattern="[0-9+ ]{7,15}" title="Solo números, de 7 a 15 dígitos" autocomplete="tel" placeholder=" "><label for="pTel">Teléfono *</label></div>
+                <div class="campo"><input id="pCiudad" name="ciudad" type="text" required maxlength="40" autocomplete="address-level2" placeholder=" "><label for="pCiudad">Ciudad *</label></div>
+              </div>
+              <div class="campo"><input id="pDir" name="direccion" type="text" required minlength="6" maxlength="120" autocomplete="address-line1" placeholder=" "><label for="pDir">Dirección de entrega *</label></div>
+              <!-- fieldset + legend agrupan las opciones de pago para lectores de pantalla. -->
+              <fieldset class="opciones"><legend>Forma de pago</legend>
+                <label class="opcion"><input type="radio" name="pago" value="Contra entrega" checked> Contra entrega</label>
+                <label class="opcion"><input type="radio" name="pago" value="Transferencia"> Transferencia bancaria</label>
+              </fieldset>
+              <div class="campo"><textarea id="pNotas" name="notas" maxlength="200" placeholder=" "></textarea><label for="pNotas">Notas (opcional)</label></div>
+              <p class="error-form" id="errPedido" role="alert" hidden></p>
+              <button class="boton boton-primario boton-bloque" type="submit" id="btnEnviarPedido"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg> Enviar solicitud de compra</button>
+              <button class="boton boton-wa boton-bloque" type="button" id="btnPedidoWA"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Consultar este pedido por WhatsApp</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== MIS PEDIDOS + reporte ===== -->
+        <!-- Vista Mis pedidos. -->
+        <section id="pedidos" data-vista="pedidos" aria-labelledby="hPed" class="contenido-vista" hidden>
+          <div class="fila fila-entre">
+            <div class="encabezado"><h1 id="hPed">Mis pedidos</h1><p>Historial y estado de tus solicitudes.</p></div>
+            <div class="fila no-imprimir">
+              <button class="boton boton-vidrio" type="button" id="btnCsvUsuario"><svg class="ico" aria-hidden="true"><use href="#i-descarga"></use></svg> Descargar reporte (CSV)</button>
+              <button class="boton boton-vidrio" type="button" id="btnImprimir">Imprimir / guardar PDF</button>
+            </div>
+          </div>
+          <div class="tarjeta"><div class="tabla-caja" id="tablaPedidos"></div></div>
+        </section>
+
+        <!-- ===== CONTÁCTANOS ===== -->
+        <!-- Vista Contáctanos. -->
+        <section id="contacto" data-vista="contacto" aria-labelledby="hCon" class="contenido-vista" hidden>
+          <div class="encabezado"><h1 id="hCon">Contáctanos</h1><p>¿Necesitas más información? Te atendemos por WhatsApp.</p></div>
+          <div class="dos-col">
+            <div class="tarjeta info-contacto">
+              <h2>Atención directa</h2>
+              <p><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> <span id="cCiudad"></span></p>
+              <p><svg class="ico" aria-hidden="true"><use href="#i-reloj"></use></svg> <span id="cHorario"></span></p>
+              <p><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg> <span id="cCorreo"></span></p>
+              <a class="boton boton-wa" id="cWA" href="#contacto" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Abrir WhatsApp</a>
+            </div>
+            <form class="tarjeta formulario" id="formContacto">
+              <h2>Escríbenos</h2>
+              <div class="campo"><select id="kAsunto" required><option value="">Selecciona…</option><option>Información de un producto</option><option>Compra por mayor</option><option>Estado de mi pedido</option><option>Otro tema</option></select><label for="kAsunto">Asunto *</label></div>
+              <div class="campo"><textarea id="kMensaje" required minlength="10" maxlength="400" placeholder=" "></textarea><label for="kMensaje">Mensaje *</label></div>
+              <button class="boton boton-wa" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Enviar por WhatsApp</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== MI PERFIL ===== -->
+        <!-- Vista Mi perfil. -->
+        <section id="perfil" data-vista="perfil" aria-labelledby="hPer" class="contenido-vista" hidden>
+          <div class="encabezado"><h1 id="hPer">Mi perfil</h1><p>Actualiza tus datos o cambia tu contraseña.</p></div>
+          <div class="dos-col">
+            <form class="tarjeta formulario" id="formPerfil" novalidate>
+              <h2>Mis datos</h2>
+              <div class="campo"><input id="uNombre" name="nombre" type="text" required minlength="3" maxlength="60" placeholder=" "><label for="uNombre">Nombre completo *</label></div>
+              <!-- readonly: se ve pero no se puede editar. -->
+              <div class="campo"><input id="uCorreo" name="correo" type="email" readonly placeholder=" "><label for="uCorreo">Correo (no se puede cambiar)</label></div>
+              <div class="rejilla-2">
+                <div class="campo"><input id="uTel" name="telefono" type="tel" required pattern="[0-9+ ]{7,15}" title="Solo números, de 7 a 15 dígitos" placeholder=" "><label for="uTel">Teléfono *</label></div>
+                <div class="campo"><input id="uCiudad" name="ciudad" type="text" required maxlength="40" placeholder=" "><label for="uCiudad">Ciudad *</label></div>
+              </div>
+              <button class="boton boton-primario" type="submit">Guardar cambios</button>
+            </form>
+            <form class="tarjeta formulario" id="formClave" novalidate>
+              <h2>Cambiar contraseña</h2>
+              <div class="campo campo-con-ojo"><input id="nClave" type="password" required minlength="8" autocomplete="new-password" placeholder=" " aria-describedby="nivelClave reglasClave"><label for="nClave">Nueva contraseña *</label>
+                <button class="ojo" type="button" data-ojo="nClave" aria-pressed="false" aria-label="Mostrar contraseña"><svg class="ico" aria-hidden="true"><use href="#i-ojo"></use></svg></button></div>
+              <div class="medidor" id="medidor" data-n="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="ayuda" id="nivelClave" aria-live="polite">Nivel de seguridad: —</p>
+              <ul class="reglas" id="reglasClave">
+                <li data-regla="largo">8 o más caracteres<span class="sr"></span></li><li data-regla="mayus">Una mayúscula<span class="sr"></span></li>
+                <li data-regla="minus">Una minúscula<span class="sr"></span></li><li data-regla="numero">Un número<span class="sr"></span></li>
+                <li data-regla="simbolo">Un símbolo (extra)<span class="sr"></span></li>
+              </ul>
+              <button class="boton boton-vidrio" type="submit">Actualizar contraseña</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detalle de producto -->
+  <!-- Ventana modal nativa (<dialog>): showModal() la abre, bloquea el fondo y devuelve el foco al cerrar -->
+  <!-- (Esc). -->
+  <dialog class="dialogo" id="dlgProducto" aria-label="Detalle del producto"><div id="dpCuerpo"></div></dialog>
+  <!-- Detalle de pedido -->
+  <!-- Ventana de detalle y confirmación de pedido. -->
+  <dialog class="dialogo detalle" id="dlgPedido" aria-label="Detalle del pedido"><div id="dpedCuerpo"></div></dialog>
+
+  <!-- Scripts al final para no bloquear la carga. El orden importa: iconos → config → utiles → almacen → -->
+  <!-- (api) → script de esta página. -->
+  <script src="../js/iconos.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/utiles.js"></script>
+  <script src="../js/almacen.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/usuario.js"></script>
+</body>
+</html>
