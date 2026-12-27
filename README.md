@@ -22,6 +22,8 @@ Proyecto Fin de Curso · Frontend
 - [Configuración](#-configuración)
 - [Productos y fotos](#-productos-y-fotos)
 - [Limitaciones](#-limitaciones)
+- [Integrantes](#-integrantes)
+- [Sitio publicado](#-sitio-publicado)
 
 ---
 
@@ -46,7 +48,7 @@ Los datos se guardan en el navegador (`localStorage`).
 ## 📁 Estructura de carpetas
 
 ```text
-aurora/
+Aura_/
 ├── index.html          Portada: marcas, productos, API y contacto
 ├── html/
 │   ├── acceso.html     Iniciar sesión / crear cuenta (tarjeta giratoria)
@@ -67,8 +69,9 @@ aurora/
 │   ├── acceso.js
 │   ├── usuario.js
 │   └── admin.js
-└── img/                fondo.svg, hero.svg, marca-*.svg, logo.svg
-    └── productos/      Fotos de Omnilife y Ganoderma
+├── img/                fondo.svg, hero.svg, marca-*.svg, logo.svg
+│   └── productos/      Fotos de Omnilife y Ganoderma
+└── docs/               Guías y documentación del proyecto
 ```
 
 ---
@@ -108,3 +111,21 @@ Al no tener servidor:
 - Los datos **no se comparten** entre dispositivos.
 
 En una versión real, esto lo manejaría un backend con base de datos.
+
+---
+
+## 👥 Integrantes
+
+| Integrante | Rol principal |
+|---|---|
+| Tigasi Sampedro Paul Alexander | Desarrollo del frontend y repositorio |
+| Sánchez Centeno Roselin Andreina | Documentación del proyecto |
+| Trujillo Vega Mayummy Jailly | Pruebas y control de calidad |
+
+Docente: Palma Jaramillo Mario Andrés · Quinto nivel, paralelo A · UTEQ
+
+---
+
+## 🌐 Sitio publicado
+
+https://ptigasis-alexander.github.io/Aura_Natural/
