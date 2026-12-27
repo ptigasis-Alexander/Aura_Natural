@@ -1,0 +1,322 @@
+/* =========================================================
+   panel.css — Estructura y piezas de los dos paneles
+   (cliente: usuario.html · dueño: admin.html)
+   Barra lateral + contenido. En celular la barra se desliza.
+   ========================================================= */
+
+/* ---------- Estructura general ---------- */
+/* En celular la barra lateral se esconde y se desliza; desde 960px pasa a ser una columna fija (GRID) */
+/* Contenedor general del panel: al menos todo el alto de la pantalla. */
+.app { min-height: 100vh; }
+/* Barra lateral: en celular es un panel fijo oculto fuera de pantalla (translateX) y con visibility */
+/* hidden para que el teclado no entre en él. */
+.lateral {
+  position: fixed; inset: 0 auto 0 0; z-index: 60; width: min(86vw, 290px); padding: 1.25rem 1rem; display: flex; flex-direction: column; gap: 1.25rem;
+  background: var(--superficie-fuerte); border-right: 1px solid var(--borde); transform: translateX(-105%); visibility: hidden;
+  transition: transform var(--t), visibility 0s var(--t);
+}
+/* Con la clase 'menu-abierto' (JS) aparece deslizándose. */
+body.menu-abierto .lateral { transform: none; visibility: visible; transition-delay: 0s; }
+/* Capa oscura detrás del menú en celular; no recibe clics mientras está invisible. */
+.velo-menu { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity var(--t); }
+/* Visible y clicable al abrir el menú (clic fuera lo cierra). */
+body.menu-abierto .velo-menu { opacity: 1; pointer-events: auto; }
+/* Ajuste del logo dentro de la barra lateral. */
+.logo { padding: .25rem .4rem; }
+/* Etiqueta del rol (Cliente / Administrador) junto al logo. */
+.rol { display: inline-block; margin: 0 0 0 .4rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sobre-btn); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); padding: .15rem .6rem; border-radius: 999px; font-weight: 700; }
+
+/* Menú de navegación del panel. */
+.nav { display: grid; gap: .25rem; }
+/* Enlace del menú con ícono; mínimo 46 px de alto para tocar fácil. */
+.nav a { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 46px; padding: .55rem .9rem; border-radius: 14px; color: var(--suave); text-decoration: none; font-weight: 500; transition: transform var(--t), background var(--t), color var(--t); }
+/* Se desplaza 5 px a la derecha al pasar el cursor. */
+.nav a:hover { color: var(--texto); background: var(--campo-bg); transform: translateX(5px); }
+/* Vista actual (JS pone aria-current='page'): fondo degradado y barra dorada a la izquierda. */
+.nav a[aria-current="page"] { color: var(--texto); background: linear-gradient(90deg, color-mix(in srgb, var(--dorado) 20%, transparent), transparent); box-shadow: inset 3px 0 0 var(--dorado); }
+/* Ícono dorado en la vista actual. */
+.nav a[aria-current="page"] .ico { color: var(--dorado); }
+/* Insignia con contador (carrito o pendientes). Color oscuro #315c45 con texto blanco para que cumpla el */
+/* contraste. */
+.nav .cuenta { margin-left: auto; min-width: 1.5rem; padding: 0 .5rem; text-align: center; border-radius: 999px; font-size: .78rem; font-weight: 700; background: #315c45; color: #fff; }
+/* Parte inferior de la barra (perfil y salir); margin-top:auto la empuja abajo. */
+.lateral-pie { margin-top: auto; display: grid; gap: .6rem; }
+/* Tarjeta con el avatar y el nombre de la persona. */
+.perfil-mini { display: flex; align-items: center; gap: .7rem; padding: .7rem; border-radius: 14px; background: var(--campo-bg); border: 1px solid var(--borde); }
+/* Sin margen y con interlineado compacto. */
+.perfil-mini p { margin: 0; line-height: 1.25; }
+
+/* Zona de contenido; min-width:0 evita que tablas anchas la desborden. */
+.principal { min-width: 0; padding: 1rem 1rem 3rem; }
+/* Barra superior (botón menú, título y acciones). */
+.barra { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+/* Empuja lo que sigue hacia la derecha. */
+.barra .espacio { flex: 1; }
+/* Cada vista: tarjetas apiladas con espacio. */
+.contenido-vista { display: grid; gap: 1.25rem; }
+/* Título de cada vista. */
+.encabezado { margin-bottom: .25rem; }
+/* Texto secundario del encabezado. */
+.encabezado p { color: var(--suave); margin: 0; }
+
+@media (min-width: 960px) {
+  /* Desde 960 px: GRID de dos columnas, barra de 276 px y contenido flexible. */
+  .app { display: grid; grid-template-columns: 276px minmax(0, 1fr); }
+  /* La barra pasa a ser fija en pantalla (sticky) y siempre visible. */
+  .lateral { position: sticky; top: 0; height: 100vh; transform: none; visibility: visible; width: auto; }
+  /* Ya no hacen falta la capa oscura ni el botón menú. */
+  .velo-menu, #btnMenu { display: none; }
+  /* Más espacio interno en pantallas grandes. */
+  .principal { padding: 1.5rem 2rem 3rem; }
+}
+
+/* ---------- Bienvenida / héroe del dashboard ---------- */
+/* Tarjeta de bienvenida con fondo degradado dorado-morado. */
+.bienvenida { display: grid; gap: 1rem; padding: 1.6rem; background: linear-gradient(120deg, color-mix(in srgb, var(--dorado) 16%, var(--superficie)), var(--superficie) 55%, color-mix(in srgb, var(--morado) 14%, var(--superficie))); }
+/* Espaciado del título. */
+.bienvenida h1 { margin-bottom: .3rem; }
+/* Texto secundario. */
+.bienvenida p { color: var(--suave); margin: 0; }
+/* Círculo decorativo que gira lentamente en la esquina. */
+.bienvenida .adorno { position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--dorado) 40%, transparent); animation: girar 40s linear infinite; }
+/* Segundo círculo punteado dentro del primero. */
+.bienvenida .adorno::after { content: ""; position: absolute; inset: 24px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--morado) 50%, transparent); }
+
+/* ---------- Indicadores (KPI) ---------- */
+/* Indicadores (KPI): 2 columnas, 4 desde 1100 px y 1 en pantallas muy pequeñas. */
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+/* Cada indicador: ícono y texto en fila. */
+.kpi { display: flex; gap: .85rem; align-items: center; padding: 1rem; }
+/* Cuadro del ícono; su color sale de --c. */
+.kpi-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+/* Sin margen. */
+.kpi p, .kpi .kpi-valor { margin: 0; line-height: 1.25; }
+/* Título del indicador. */
+.kpi-titulo { color: var(--suave); font-size: .82rem; }
+/* Valor grande; tabular-nums mantiene los dígitos del mismo ancho. */
+.kpi-valor { font: 600 1.55rem var(--serif); font-variant-numeric: tabular-nums; }
+/* Nota pequeña. */
+.kpi-nota { font-size: .76rem; color: var(--suave); }
+/* Cuatro columnas en pantallas grandes. */
+@media (min-width: 1100px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+/* Una columna en celulares muy angostos. */
+@media (max-width: 420px) { .kpis { grid-template-columns: 1fr; } }
+
+/* ---------- Rejillas del dashboard ---------- */
+/* Dos tarjetas lado a lado (desde 1100 px); en pantallas menores van una sobre otra. */
+.dos-col { display: grid; gap: 1.25rem; }
+/* Proporción 1.4 : 1. */
+@media (min-width: 1100px) { .dos-col { grid-template-columns: 1.4fr 1fr; } }
+
+/* Gráfico de barras (ventas 7 días) */
+/* Gráfico de 7 barras: rejilla de 7 columnas alineada al fondo. */
+.barras { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; align-items: end; height: 220px; }
+/* Cada columna: valor, barra y día apilados. */
+.barras li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .35rem; min-width: 0; }
+/* Valor sobre la barra. */
+.barras .v { font-size: .72rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+/* Barra: su altura viene de --h (la escribe admin.js) y crece con animación escalonada por --i. */
+.barras .col { width: 100%; max-width: 46px; height: var(--h, 4%); min-height: 4px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--dorado), color-mix(in srgb, var(--morado) 70%, transparent)); transform-origin: bottom; animation: crecer 1s var(--t) both; animation-delay: calc(var(--i, 0) * 90ms); }
+/* Día de la semana. */
+.barras .d { font-size: .78rem; color: var(--suave); text-transform: capitalize; }
+/* La barra crece desde abajo (scaleY de 0 a 1). */
+@keyframes crecer { from { transform: scaleY(0); } }
+
+/* Dona (ventas por categoría) */
+/* Contenedor de la dona y su leyenda. */
+.dona-caja { display: grid; gap: 1.25rem; align-items: center; justify-items: center; margin-top: 1rem; }
+/* Dona: círculo cuyo fondo es el degradado cónico --grad (calculado en JS). */
+.dona { width: 170px; aspect-ratio: 1; border-radius: 50%; background: var(--grad, var(--borde)); display: grid; place-items: center; animation: aparecer 1s var(--t); }
+/* Círculo del centro que 'perfora' la dona y muestra el total (data-centro). */
+.dona::after { content: attr(data-centro); display: grid; place-items: center; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--superficie-fuerte); font: 600 1.1rem var(--serif); text-align: center; }
+/* La dona aparece girando y agrandándose. */
+@keyframes aparecer { from { transform: rotate(-120deg) scale(.6); opacity: 0; } }
+/* Leyenda de la dona. */
+.leyenda { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; width: 100%; font-size: .9rem; }
+/* Una fila por categoría. */
+.leyenda li { display: flex; align-items: center; gap: .55rem; }
+/* Cuadrito de color. */
+.leyenda i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); flex: none; }
+/* Valor alineado a la derecha. */
+.leyenda b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* Lista de barras de progreso (estados, ventas). */
+.lista-barras { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .9rem; }
+/* Título y valor en los extremos. */
+.lista-barras .fila { justify-content: space-between; font-size: .9rem; margin-bottom: .3rem; }
+/* Lista de tarjetitas (últimas solicitudes, top productos). */
+.lista-simple { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+/* Cada elemento. */
+.lista-simple li { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: 14px; background: var(--campo-bg); border: 1px solid var(--borde); }
+/* Ocupa el espacio sobrante. */
+.lista-simple .crece { flex: 1; min-width: 0; }
+/* Sin margen. */
+.lista-simple .crece p { margin: 0; line-height: 1.3; }
+/* Texto secundario. */
+.lista-simple .crece small { color: var(--suave); }
+
+/* ---------- Seguimiento del pedido (pasos) ---------- */
+/* Seguimiento del pedido: 4 pasos en columnas iguales; counter-reset inicia el contador. */
+.seguimiento { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; counter-reset: s; }
+/* Cada paso, con espacio arriba para el círculo. */
+.seguimiento li { position: relative; text-align: center; font-size: .8rem; color: var(--suave); padding-top: 2.4rem; }
+/* Círculo con el número del paso (counter). */
+.seguimiento li::before { counter-increment: s; content: counter(s); position: absolute; top: 0; left: 50%; translate: -50% 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--campo-bg); border: 1px solid var(--borde); z-index: 1; }
+/* Línea que une un paso con el siguiente. */
+.seguimiento li::after { content: ""; position: absolute; top: 15px; left: calc(50% + 18px); right: calc(-50% + 18px); height: 2px; background: var(--borde); }
+/* El último paso no tiene línea. */
+.seguimiento li:last-child::after { display: none; }
+/* Paso completado: texto normal. */
+.seguimiento li.hecho { color: var(--texto); }
+/* Círculo verde con una marca ✓. */
+.seguimiento li.hecho::before { background: var(--verde); color: #06170e; border-color: var(--verde); content: "✓"; }
+/* Línea verde. */
+.seguimiento li.hecho::after { background: var(--verde); }
+/* Paso actual: círculo dorado con pulso. */
+.seguimiento li.actual::before { background: var(--dorado); color: var(--sobre-btn); border-color: var(--dorado); animation: pulso 2s infinite; }
+/* Texto dorado y en negrita. */
+.seguimiento li.actual { color: var(--dorado); font-weight: 700; }
+
+/* ---------- Categorías (tarjetas de acceso rápido) ---------- */
+/* Tarjetas de categoría: columnas de al menos 135 px que se ajustan solas. */
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .8rem; }
+/* Es un <button> con apariencia de tarjeta: hereda fuente y color. */
+.cat-btn { min-width: 0; overflow-wrap: anywhere; display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+/* Ícono de la categoría. */
+.cat-btn .ico { width: 1.8rem; height: 1.8rem; color: var(--c, var(--dorado)); margin-bottom: .5rem; }
+/* Nombre en su propia línea. */
+.cat-btn strong { display: block; }
+/* Cantidad de productos. */
+.cat-btn small { color: var(--suave); }
+
+/* ---------- Catálogo de productos ---------- */
+/* Barra de filtros del catálogo. */
+.filtros { display: grid; gap: .8rem; padding: 1rem; }
+/* Desde 760 px: cinco columnas en una sola fila. */
+@media (min-width: 760px) { .filtros { grid-template-columns: 1.6fr repeat(3, 1fr) 1.5fr; } }
+/* GRID auto-adaptable del catálogo */
+/* Catálogo: columnas de al menos 230 px. */
+.grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; }
+/* Tarjeta de producto en columna. */
+.prod { padding: 0; display: flex; flex-direction: column; }
+/* Foto: recorta el zoom. */
+.prod .foto { position: relative; overflow: hidden; }
+/* Imagen 4:3 recortada. */
+.prod .foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .6s var(--t); }
+/* Zoom al pasar el cursor. */
+.prod:hover .foto img { transform: scale(1.07); }
+/* Insignia de marca sobre la foto. */
+.prod .foto .insignia { position: absolute; top: .7rem; left: .7rem; backdrop-filter: blur(8px); background: var(--superficie); }
+/* El aviso 'Agotado' va a la derecha. */
+.prod .foto .agotado { left: auto; right: .7rem; }
+/* Texto de la tarjeta; flex:1 hace que todas las tarjetas queden del mismo alto. */
+.prod .info { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+/* Nombre del producto. */
+.prod h3 { font-size: 1.05rem; margin: 0; }
+/* Categoría y presentación. */
+.prod .meta { margin: 0; color: var(--suave); font-size: .86rem; }
+/* Precio. */
+.prod .precio { font: 600 1.35rem var(--serif); color: var(--dorado); margin: .2rem 0 0; }
+/* Botones; margin-top:auto los deja siempre al fondo. */
+.prod .acciones { display: flex; gap: .5rem; margin-top: auto; padding-top: .7rem; }
+/* Los dos botones se reparten el ancho. */
+.prod .acciones .boton { flex: 1; padding-inline: .6rem; }
+/* Texto de cantidad de resultados. */
+.resultado { margin: 0; color: var(--suave); }
+
+/* ---------- Carrito ---------- */
+/* Carrito: lista y formulario (dos columnas desde 1100 px). */
+.carrito { display: grid; gap: 1.25rem; align-items: start; }
+/* Proporción de columnas. */
+@media (min-width: 1100px) { .carrito { grid-template-columns: 1.2fr 1fr; } }
+/* Fila del carrito: foto, texto y acciones. */
+.linea { display: grid; grid-template-columns: 56px 1fr auto; gap: .8rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--borde); }
+/* La última fila no lleva línea inferior. */
+.linea:last-child { border-bottom: 0; }
+/* Sin margen. */
+.linea p { margin: 0; line-height: 1.3; }
+/* Foto de 56 px. */
+.linea .mini-foto { width: 56px; height: 56px; }
+/* Selector de cantidad redondeado. */
+.cantidad { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+/* Botones - y + de 40 px. */
+.cantidad button { width: 40px; height: 40px; border: 0; background: var(--campo-bg); color: var(--texto); cursor: pointer; display: grid; place-items: center; }
+/* Resalte al pasar el cursor. */
+.cantidad button:hover { background: color-mix(in srgb, var(--dorado) 20%, transparent); }
+/* Número de unidades. */
+.cantidad output { min-width: 2.4rem; text-align: center; font-weight: 700; }
+/* Subtotal y botón quitar a la derecha. */
+.linea .fin { text-align: right; display: grid; gap: .3rem; justify-items: end; }
+/* Fila del total. */
+.total-linea { display: flex; justify-content: space-between; font: 600 1.4rem var(--serif); padding-top: 1rem; }
+/* Animación de rebote de la insignia del carrito. */
+.cuenta-badge { animation: rebote .5s; }
+/* La insignia se agranda 40% y vuelve. */
+@keyframes rebote { 40% { transform: scale(1.4); } }
+
+/* ---------- Imagen del producto (administrador) ---------- */
+/* Formulario de producto y vista previa (dos columnas desde 1000 px). */
+.registro { display: grid; gap: 1.25rem; align-items: start; }
+/* Proporción de columnas. */
+@media (min-width: 1000px) { .registro { grid-template-columns: 1.3fr .9fr; } }
+/* Zona para arrastrar y soltar la imagen: borde punteado. */
+.zona { position: relative; border: 2px dashed var(--borde); border-radius: 18px; padding: .75rem; text-align: center; transition: border-color .25s, background .25s, transform .25s; }
+/* Se resalta al arrastrar un archivo encima o con el foco del teclado. */
+.zona.arrastrando, .zona:focus-within { border-color: var(--dorado); background: color-mix(in srgb, var(--dorado) 8%, transparent); }
+/* Se agranda un poco. */
+.zona.arrastrando { transform: scale(1.02); }
+/* Vista previa 4:3. */
+.zona img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+/* La etiqueta ocupa toda la zona. */
+.zona label { display: block; cursor: pointer; }
+/* Texto de instrucciones. */
+.zona label span { display: block; padding: .75rem .25rem 0; color: var(--suave); font-size: .9rem; }
+/* El input de archivo queda oculto visualmente pero sigue accesible por teclado. */
+.zona .sr { position: absolute; }
+
+/* ---------- Reportes ---------- */
+/* Tarjetas de reportes en columnas adaptables. */
+.reportes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+/* Cada tarjeta en columna. */
+.reporte { display: flex; flex-direction: column; gap: .5rem; }
+/* Descripción del reporte. */
+.reporte p { margin: 0; color: var(--suave); font-size: .9rem; }
+/* El botón queda siempre al fondo. */
+.reporte .boton { margin-top: auto; }
+
+/* ---------- Detalle de pedido (diálogo) ---------- */
+/* Lista de datos del pedido: etiqueta y valor en dos columnas. */
+.detalle dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 1rem 0; }
+/* Etiqueta. */
+.detalle dt { color: var(--suave); }
+/* Valor; overflow-wrap evita desbordes con textos largos. */
+.detalle dd { margin: 0; overflow-wrap: anywhere; }
+/* Opiniones de la API en el panel (columnas de 250 px; la tarjeta .opinion está en base.css). */
+.opiniones { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+/* Datos de contacto del cliente. */
+.info-contacto { display: grid; gap: 1rem; }
+/* Ícono y texto alineados. */
+.info-contacto p { margin: 0; display: flex; gap: .6rem; align-items: center; }
+/* Ícono dorado. */
+.info-contacto .ico { color: var(--dorado); }
+/* Select para cambiar el estado de una solicitud (estilo igual al tema). */
+.estado-sel { min-height: 40px; border-radius: 10px; border: 1px solid var(--borde); background: var(--superficie-fuerte); color: var(--texto); font: inherit; padding: 0 .5rem; }
+/* Grupo de botones - y + para el stock. */
+.stepper { display: inline-flex; align-items: center; gap: .25rem; }
+/* Botones de 34 px. */
+.stepper .boton { min-height: 34px; min-width: 34px; padding: 0; }
+
+/* ---------- Impresión / PDF ---------- */
+/* Al imprimir o guardar como PDF: oculta menús y adornos y usa fondo blanco con texto negro. */
+@media print {
+  .lateral, .velo-menu, .barra, .fondo, .avisos, .no-imprimir, .salto { display: none !important; }
+  /* El panel deja de usar rejilla para ocupar toda la hoja. */
+  .app { display: block; }
+  body { background: #fff; color: #000; }
+  /* Tarjetas sin vidrio ni sombras para ahorrar tinta. */
+  .tarjeta { background: #fff; box-shadow: none; border: 1px solid #bbb; backdrop-filter: none; color: #000; }
+  .principal { padding: 0; }
+  .tabla th, .texto-suave, .kpi-titulo { color: #333; }
+  /* Asegura que nada quede invisible al imprimir. */
+  .js .revelar { opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,448 @@
+/* =========================================================
+   landing.css — Página informativa (index.html)
+   Se apoya en base.css; aquí solo lo propio de la landing.
+   ========================================================= */
+
+/* ---------- Encabezado ---------- */
+
+/* Encabezado: se queda fijo arriba al hacer scroll (sticky), con vidrio desenfocado. Este fondo es el que */
+/* se ve; el color de base.css no lo cubre. */
+.cab {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--superficie);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--borde);
+}
+
+/* Fila del encabezado: logo a la izquierda y menú a la derecha (FLEXBOX); salta de renglón si no cabe. */
+.cab-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Menú: en celular está oculto y en columna. */
+.nav-landing {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .35rem;
+  padding: .5rem 0 1rem;
+}
+
+/* Al abrirlo con el botón (clase 'abierto' agregada por landing.js) se muestra. */
+.nav-landing.abierto {
+  display: flex;
+}
+
+/* Enlaces del menú (los botones conservan su propio estilo). */
+.nav-landing a:not(.boton) {
+  color: var(--suave);
+  text-decoration: none;
+  padding: .6rem .8rem;
+  border-radius: 10px;
+  transition: color .2s, background .2s;
+}
+
+/* Resalta el enlace al pasar el cursor. */
+.nav-landing a:not(.boton):hover {
+  color: var(--texto);
+  background: var(--campo-bg);
+}
+
+@media (min-width: 900px) {
+
+  /* Desde 900 px el botón hamburguesa se oculta y el menú queda en una fila siempre visible. */
+  .nav-btn {
+    display: none;
+  }
+
+  .nav-landing {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: .25rem;
+  }
+}
+
+/* ---------- Portada ---------- */
+/* GRID: portada en 1 columna (celular) y en 2 columnas desde 900px (ver @media más abajo) */
+/* Portada: GRID de una columna con espacios arriba y abajo. */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem 0 2rem;
+  align-items: center;
+}
+
+/* Etiqueta pequeña tipo píldora sobre el título. */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--campo-bg);
+  color: var(--dorado);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Título grande y fluido. */
+.hero h1 {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  margin: .6rem 0 1rem;
+}
+
+/* Párrafo de introducción, con un ancho máximo cómodo de leer (52 caracteres). */
+.lead {
+  font-size: 1.12rem;
+  color: var(--suave);
+  max-width: 52ch;
+}
+
+/* Contenedor de la imagen (position relative: las burbujas se ubican respecto a él). */
+.hero-imagen {
+  position: relative;
+  margin: 0;
+}
+
+/* Imagen de la portada, redondeada y con animación 'respirar'. */
+.hero-imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  animation: respirar 9s ease-in-out infinite;
+}
+
+/* Burbujas informativas posicionadas sobre la imagen (position absolute) que flotan. */
+.flota {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .54rem 1rem;/* Tamaño del contro que lo cubre*/
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 600;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--sombra);
+  animation: subebaja 6s ease-in-out infinite;
+}
+
+/* Ícono dorado de la burbuja. */
+.flota .ico {
+  color: var(--dorado);
+}
+
+/* Posición de cada burbuja; animation-delay las desfasa para que no se muevan igual. */
+.f1 {
+  top: 8%;
+  left: -4%;
+}
+
+.f2 {
+  bottom: 60%;
+  right: -8%;
+  animation-delay: -1s;
+}
+
+.f3 {
+  bottom: -4%;
+  left: 10%;
+  animation-delay: -4s;
+}
+
+/* Animación: la imagen se agranda y se inclina muy poco. */
+@keyframes respirar {
+
+  0%,
+  100% {
+    transform: scale(1.2) rotate(0);
+  }
+
+  50% {
+    transform: scale(1.02) rotate(-.6deg);
+  }
+}
+
+/* Animación: la burbuja sube 12 px y vuelve. */
+@keyframes subebaja {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Desde 900 px la portada pasa a dos columnas (texto e imagen). */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.05fr .95fr;
+    padding-top: 4.5rem;
+  }
+}
+
+/* ---------- Cifras ---------- */
+/* Cifras: 2 columnas en celular, 4 desde 760 px. */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Tarjetas de cifras centradas. */
+.cifras .tarjeta {
+  text-align: center;
+  padding: 1.2rem .8rem;
+}
+
+/* Sin margen para que no se separen. */
+.cifras p,
+.cifras .cifra {
+  margin: 0;
+}
+
+/* Número grande dorado en tipografía serif. */
+.cifra {
+  font: 600 2.4rem var(--serif);
+  color: var(--dorado);
+}
+
+/* Cuatro columnas en pantallas medianas y grandes. */
+@media (min-width: 760px) {
+  .cifras {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Secciones ---------- */
+/* Cada sección de la página: espacio vertical. */
+.seccion {
+  padding: 3.5rem 0 1rem;
+}
+
+/* Subtítulo de sección con ancho máximo legible. */
+.sub {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+
+/* Punto de color (usa --c) que acompaña a cada marca. */
+.punto {
+  display: inline-block;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--c);
+  margin-right: .3rem;
+  box-shadow: 0 0 12px var(--c);
+}
+
+/* Marcas: GRID de una columna (dos desde 760 px). */
+.marcas {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Imagen de la marca, con transición para el zoom. */
+.marcas img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  transition: transform .6s var(--t);
+}
+
+/* Zoom suave al pasar el cursor. */
+.marcas .tarjeta:hover img {
+  transform: scale(1.04);
+}
+
+/* Recorta la imagen que crece para que no se salga de la tarjeta. */
+.marcas .tarjeta {
+  overflow: hidden;
+}
+
+/* Dos columnas en pantallas medianas. */
+@media (min-width: 760px) {
+  .marcas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Productos destacados ---------- */
+/* GRID auto-adaptable: repeat(auto-fill, minmax(...)) crea tantas columnas como quepan */
+/* Productos destacados: tantas columnas de al menos 230 px como quepan (auto-fill + minmax). */
+.destacados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+/* Tarjeta de producto sin relleno propio (la foto llega al borde) y contenido en columna. */
+.dest {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Foto con proporción fija 4:3 recortada con object-fit: cover. */
+.dest img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s var(--t);
+}
+
+/* Zoom al pasar el cursor. */
+.dest:hover img {
+  transform: scale(1.06);
+}
+
+/* Recorta el zoom dentro de la foto. */
+.dest-foto {
+  overflow: hidden;
+}
+
+/* Relleno del texto bajo la foto. */
+.dest-info {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+/* Nombre del producto. */
+.dest-info h3 {
+  font-size: 1.05rem;
+  margin: .5rem 0 .3rem;
+}
+
+/* Precio dorado en tipografía serif. */
+.precio {
+  font: 600 1.3rem var(--serif);
+  color: var(--dorado);
+  margin: 0;
+}
+
+/* ---------- Pasos ---------- */
+/* Pasos ('cómo comprar'): lista sin viñetas en GRID (una columna; tres desde 760 px). */
+.pasos {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 1.1rem;
+  counter-reset: p;
+}
+
+/* Círculo numerado con degradado dorado y pulso. */
+.paso-n {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font: 600 1.3rem var(--serif);
+  color: var(--sobre-btn);
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
+  margin-bottom: .8rem;
+  animation: pulso 3s infinite;
+}
+
+/* Tres columnas en pantallas medianas. */
+@media (min-width: 760px) {
+  .pasos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Opiniones (API) ---------- */
+/* Opiniones de la API: columnas de al menos 260 px (la tarjeta .opinion está en base.css). */
+.opiniones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Contacto ---------- */
+/* Contacto: una columna (dos desde 900 px). */
+.contacto {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Lista de datos de contacto sin viñetas. */
+.datos {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: .9rem;
+}
+
+/* Cada dato: ícono y texto alineados. */
+.datos li {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+/* Ícono dorado. */
+.datos .ico {
+  color: var(--dorado);
+}
+
+/* Desde 900 px: columna de datos más angosta que la del formulario. */
+@media (min-width: 900px) {
+  .contacto {
+    grid-template-columns: .8fr 1.2fr;
+  }
+}
+
+/* ---------- Pie ---------- */
+/* Pie de página con borde superior. */
+.pie {
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--borde);
+  background: var(--superficie);
+  font-size: .9rem;
+}
+
+/* Sin margen. */
+.pie p {
+  margin: 0;
+}
+
+/* Estilo del texto de código (si aparece en la página). */
+code {
+  font-family: ui-monospace, Consolas, monospace;
+  background: var(--campo-bg);
+  padding: .1em .4em;
+  border-radius: 6px;
+}

@@ -1,0 +1,182 @@
+/* =========================================================
+   acceso.css — Inicio de sesión / registro con tarjeta giratoria
+   ========================================================= */
+/* Pantalla de acceso: una rejilla (GRID) de una columna en celular; ocupa todo el alto y centra su */
+/* contenido. */
+.acceso {
+  min-height: 100vh;
+  display: grid;
+  gap: 2rem;
+  padding: 1.25rem;
+  align-content: center;
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+/* Logo un poco más grande aquí (el estilo base del logo está en base.css). */
+.logo {
+  font-size: 1.3rem;
+}
+
+/* ---------- Lado de presentación ---------- */
+/* Lado de presentación (imagen y texto): oculto en celular, se muestra desde 960 px. */
+.presenta {
+  display: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+/* Imagen de la presentación: redondeada, con sombra y flotando suavemente (animación subebaja). */
+.presenta-img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  animation: subebaja 7s ease-in-out infinite;
+}
+
+/* Título fluido entre 2 y 3 rem según el ancho de la pantalla. */
+.presenta h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Animación: sube y baja 14 px mientras se inclina un poco. */
+@keyframes subebaja {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+/* ---------- Escena 3D: la tarjeta gira sobre su eje vertical ---------- */
+/* Escena 3D: 'perspective' da la profundidad para que el giro se vea realista. */
+.escena {
+  perspective: 1400px;
+  width: min(560px, 100%);
+  margin-inline: auto;
+}
+
+/* Contenedor que gira. Las dos caras se apilan en la misma celda; preserve-3d conserva el 3D de sus */
+/* hijos. */
+.giro {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+}
+
+/* Al agregar la clase 'vuelta' (JS) el contenedor gira 180° y se ve el registro. */
+.giro.vuelta {
+  transform: rotateY(180deg);
+}
+
+/* Cada cara ocupa la misma celda (1/1); backface-visibility oculta la cara cuando está de espaldas. */
+.cara {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 1.75rem 1.5rem;
+  align-self: start;
+}
+
+/* El dorso (registro) empieza girado 180° para que al voltear quede de frente. */
+.dorso {
+  transform: rotateY(180deg);
+}
+
+/* Título de cada cara. */
+.cara h2 {
+  font-size: 1.8rem;
+}
+
+/* El borde de la tarjeta 'respira' con un brillo dorado. */
+.cara {
+  animation: borde 6s ease-in-out infinite;
+}
+
+/* el borde respira con un brillo dorado */
+/* Alterna borde y sombra entre normal y con brillo dorado. */
+@keyframes borde {
+
+  0%,
+  100% {
+    border-color: var(--borde);
+    box-shadow: var(--sombra);
+  }
+
+  50% {
+    border-color: color-mix(in srgb, var(--dorado) 65%, transparent);
+    box-shadow: var(--sombra), 0 0 38px color-mix(in srgb, var(--dorado) 18%, transparent);
+  }
+}
+
+/* Texto '¿Ya tienes cuenta?' centrado. */
+.cambio {
+  text-align: center;
+  margin: 1.25rem 0 0;
+  color: var(--suave);
+}
+
+/* Botón con apariencia de enlace (para cambiar de cara); mide 44 px para ser fácil de tocar. */
+.enlace {
+  background: none;
+  border: 0;
+  padding: .4rem;
+  color: var(--dorado);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* Recuadro con las cuentas de demostración (borde punteado). */
+.demo {
+  margin-top: 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px dashed var(--borde);
+  border-radius: 14px;
+}
+
+/* Título clicable del desplegable <details>. */
+.demo summary {
+  cursor: pointer;
+  color: var(--suave);
+  font-weight: 600;
+  min-height: 32px;
+}
+
+/* Pantallas anchas: dos columnas (presentación + tarjeta) y se muestra la presentación. */
+@media (min-width: 960px) {
+  .acceso {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .presenta {
+    display: flex;
+    min-height: 80vh;
+  }
+
+  .cara {
+    padding: 2.25rem 2.25rem;
+  }
+}
+
+/* Truco de espaciado: en celular el pseudo-elemento vacío ::before ocupa una fila extra de la rejilla y */
+/* deja ~32 px de aire encima de la tarjeta. No es código muerto: si se borra, la tarjeta sube. */
+@media (max-width: 959px) {
+  .acceso::before {
+    content: "";
+  }
+}
